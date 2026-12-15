@@ -63,12 +63,14 @@ router.beforeEach((to, from, next) => {
   const { isAuthenticated, isAdmin } = useAuth()
   
   if (to.meta.requiresAuth && !isAuthenticated.value) {
+
     next({ name: 'Login', query: { redirect: to.fullPath } })
   } else if (to.meta.requiresAdmin && !isAdmin.value) {
     next({ name: 'Home' }) 
   } else {
     next()
   }
+  
 })
 
 export default router
